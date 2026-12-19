@@ -73,11 +73,11 @@ android {
     ndkVersion = "28.0.13004108"
 
     defaultConfig {
-        applicationId = "org.broguece.game"
+        applicationId = "org.broguece.game.generous"
         minSdk = 24
         targetSdk = 35
         versionCode = 1160002
-        versionName = "1.16.0.2"
+        versionName = "1.16.0.2-generous-v0.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
