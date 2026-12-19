@@ -243,9 +243,9 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
                     break;
             }
 
-            if (rand_percent(40)) {
+            if (rand_percent(60)) {
                 theItem->enchant1 += rand_range(1, 3);
-                if (rand_percent(50)) {
+                if (rand_percent(20)) {
                     // cursed
                     theItem->enchant1 *= -1;
                     theItem->flags |= ITEM_CURSED;
@@ -272,9 +272,9 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
             }
             if (itemKind == DART || itemKind == INCENDIARY_DART || itemKind == JAVELIN) {
                 if (itemKind == INCENDIARY_DART) {
-                    theItem->quantity = rand_range(3, 6);
+                    theItem->quantity = rand_range(4, 9);
                 } else {
-                    theItem->quantity = rand_range(5, 18);
+                    theItem->quantity = rand_range(8, 24);
                 }
                 theItem->quiverNumber = rand_range(1, 60000);
                 theItem->flags &= ~(ITEM_CURSED | ITEM_RUNIC); // throwing weapons can't be cursed or runic
@@ -291,9 +291,9 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
             theItem->armor = randClump(armorTable[itemKind].range);
             theItem->strengthRequired = armorTable[itemKind].strengthRequired;
             theItem->charges = gameConst->armorDelayToAutoID; // this many turns until it reveals its enchants and whether runic
-            if (rand_percent(40)) {
+            if (rand_percent(60)) {
                 theItem->enchant1 += rand_range(1, 3);
-                if (rand_percent(50)) {
+                if (rand_percent(20)) {
                     // cursed
                     theItem->enchant1 *= -1;
                     theItem->flags |= ITEM_CURSED;
@@ -596,6 +596,7 @@ void populateItems(pos upstairs) {
         }
 
         numberOfItems += gameConst->extraItemsPerLevel;
+        numberOfItems += 1;
 
         numberOfGoldPiles = min(5, rogue.depthLevel * gameConst->depthAccelerator / 4);
         for (goldBonusProbability = 60;
@@ -896,6 +897,9 @@ void pickUpItemAt(pos loc) {
         }
 
         theItem = addItemToPack(theItem);
+        if ((theItem->category & SCROLL) && !scrollTable[theItem->kind].identified) {
+            identifyItemKind(theItem);
+        }
 
         itemName(theItem, buf2, true, true, NULL); // include suffix, article
 
@@ -8036,6 +8040,7 @@ void shuffleFlavors(void) {
 
     for (i=0; i<gameConst->numberPotionKinds; i++) {
         resetItemTableEntry(potionTable + i);
+        potionTable[i].identified = true;
     }
     for (i=0; i<NUMBER_STAFF_KINDS; i++) {
         resetItemTableEntry(staffTable+ i);
